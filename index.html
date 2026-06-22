@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mas les Fleurs d'Hilaire — Deux idées de site · Domani AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:#2c2620;color:#f7f1e6;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;
+    background:radial-gradient(120% 100% at 50% 0%,#5a4a35,#2c2620)}
+  .serif{font-family:'Cormorant Garamond',serif}
+  .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:#c98a3b;font-weight:600;text-align:center}
+  h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.4rem);text-align:center;margin:12px 0 8px;font-weight:600}
+  .sub{text-align:center;opacity:.85;max-width:54ch;margin:0 auto 44px;font-weight:300;font-size:1.05rem;line-height:1.6}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;width:100%}
+  a.card{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+    overflow:hidden;text-decoration:none;color:inherit;transition:.3s}
+  a.card:hover{transform:translateY(-6px);border-color:#c98a3b;background:rgba(255,255,255,.1)}
+  a.card .ph{height:170px;background-size:cover;background-position:center;position:relative}
+  a.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+  a.card .ph.a{background-image:linear-gradient(rgba(120,80,40,.25),rgba(120,80,40,.25)),url('https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=800&q=70')}
+  a.card .ph.b{background-image:linear-gradient(rgba(90,110,80,.25),rgba(90,110,80,.25)),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=70')}
+  a.card .body{padding:22px}
+  a.card h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin-bottom:6px}
+  a.card p{opacity:.82;font-size:.92rem;font-weight:300;line-height:1.55}
+  a.card .go{margin-top:14px;color:#c98a3b;font-weight:600;font-size:.9rem}
+  .note{margin-top:42px;max-width:62ch;text-align:center;font-size:.84rem;opacity:.62;line-height:1.7}
+  .sig{margin-top:18px;font-size:.8rem;opacity:.5;letter-spacing:.04em}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="eyebrow">Domani AI · Aperçu de design</div>
+  <h1 class="serif">Mas les Fleurs d'Hilaire</h1>
+  <p class="sub">Deux idées de ce que pourrait être votre site — en français et en anglais, avec un petit assistant pour vos hôtes. Essayez de changer la langue (FR / EN) en haut et d'ouvrir l'assistant en bas à droite.</p>
+  <div class="cards">
+    <a class="card" href="./variant-a-provence.html">
+      <div class="ph a"></div>
+      <div class="body"><h2>Variante A — « Provence »</h2><p>Chaleureuse et ensoleillée. Pierre, ocre et lavande — l'esprit du mas du XVIIIᵉ.</p><div class="go">Ouvrir l'aperçu →</div></div>
+    </a>
+    <a class="card" href="./variant-b-jardin.html">
+      <div class="ph b"></div>
+      <div class="body"><h2>Variante B — « Jardin »</h2><p>Claire et apaisante. Verts tendres et beaucoup d'air — le jardin arboré au premier plan.</p><div class="go">Ouvrir l'aperçu →</div></div>
+    </a>
+  </div>
+  <p class="note">⚠️ Juste une idée visuelle : la « carrosserie », pas encore le moteur. Les fonctions (réservation, assistant) sont là pour la démonstration. Tout est entièrement personnalisable avec vos textes et vos photos.</p>
+  <p class="sig">Préparé pour Aurélie par Fabio — Domani AI</p>
+</body>
+</html>

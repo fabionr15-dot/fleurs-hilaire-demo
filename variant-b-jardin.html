@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mas les Fleurs d'Hilaire — Chambres d'hôtes, Monteux, Provence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage:#7c8a6b; --sage-d:#5d6a4e; --eucalyptus:#9cae93; --clay:#c08a6a; --clay-d:#a8714f;
+    --cream:#fbf9f4; --paper:#ffffff; --ink:#2b302a; --muted:#6f7568; --gold:#bfa15c;
+    --soft:#eef0e6; --line:rgba(43,48,42,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;overflow-x:hidden;font-weight:400}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;font-weight:600;letter-spacing:.005em}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+  .eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);font-weight:600}
+
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;transition:.4s;background:rgba(251,249,244,0)}
+  nav.scrolled{background:rgba(251,249,244,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--sage-d)}
+  .brand small{display:block;font-family:'Inter';font-size:.56rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-top:2px}
+  .nav-right{display:flex;align-items:center;gap:26px}
+  .nav-links{display:flex;gap:26px;font-size:.85rem;font-weight:500}
+  .nav-links a{transition:.2s}
+  .nav-links a:hover{color:var(--sage)}
+  .lang{display:flex;gap:2px;background:var(--soft);border-radius:999px;padding:3px}
+  .lang button{border:0;background:transparent;cursor:pointer;font:inherit;font-size:.74rem;font-weight:700;color:var(--muted);padding:5px 12px;border-radius:999px;transition:.25s}
+  .lang button.on{background:var(--sage);color:#fff}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* HERO split */
+  .hero{padding:128px 0 72px;background:radial-gradient(130% 95% at 78% 0%,var(--soft),var(--cream))}
+  .hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.7rem,5.8vw,4.8rem);font-weight:700;margin:16px 0 18px}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero p.lead{font-size:1.18rem;color:var(--muted);max-width:46ch;font-weight:300}
+  .hero .meta{display:flex;gap:13px;flex-wrap:wrap;margin-top:24px}
+  .hero .meta span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:.83rem;font-weight:500;box-shadow:0 4px 18px rgba(93,106,78,.06)}
+  .hero-img{position:relative}
+  .hero-img img{border-radius:220px 220px 20px 20px;height:580px;width:100%;object-fit:cover;box-shadow:0 32px 74px rgba(93,106,78,.24)}
+  .hero-img .tag{position:absolute;bottom:26px;left:-20px;background:var(--sage);color:#fff;padding:13px 19px;border-radius:14px;font-weight:600;font-size:.86rem;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+  @media(max-width:900px){.hero .grid{grid-template-columns:1fr;gap:34px}.hero-img img{height:390px;border-radius:26px}.hero-img .tag{left:16px}}
+
+  /* BOOKING */
+  .booking{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 52px rgba(93,106,78,.13);
+    padding:18px;margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:14px;align-items:end}
+  .booking .f{display:flex;flex-direction:column;gap:6px}
+  .booking label{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .booking input,.booking select{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:.9rem;background:var(--cream);color:var(--ink)}
+  .booking button{background:var(--sage);color:#fff;border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;transition:.25s}
+  .booking button:hover{background:var(--sage-d)}
+  .avail{grid-column:1/-1;display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:.92rem}
+  .avail.show{display:block;animation:fade .5s}.avail b{color:var(--sage-d)}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(max-width:820px){.booking{grid-template-columns:1fr 1fr}.booking button{grid-column:1/-1}}
+
+  section.pad{padding:96px 0}
+  .sec-head{max-width:60ch;margin:0 auto 52px;text-align:center}
+  .sec-head h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:10px 0}
+  .sec-head p{color:var(--muted);font-weight:300}
+
+  /* story */
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
+  .story .imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .story .imgs img{border-radius:14px;height:236px;width:100%;object-fit:cover;box-shadow:0 16px 42px rgba(93,106,78,.15)}
+  .story .imgs img:first-child{margin-top:32px}
+  .story h2{font-size:clamp(2.1rem,4.2vw,3.1rem);margin:10px 0 18px}
+  .story p{color:var(--muted);margin-bottom:15px;font-weight:300}
+  .sign{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--clay);margin-top:8px}
+  @media(max-width:900px){.story{grid-template-columns:1fr;gap:32px}}
+
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .room{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 12px 38px rgba(93,106,78,.10);transition:.35s;border:1px solid var(--line)}
+  .room:hover{transform:translateY(-6px);box-shadow:0 26px 58px rgba(93,106,78,.18)}
+  .room img{height:212px;width:100%;object-fit:cover}
+  .room .body{padding:24px}
+  .room h3{font-size:1.65rem}
+  .room .price{color:var(--clay);font-weight:600;margin:4px 0 10px;font-size:1.02rem}
+  .room .price span{color:var(--muted);font-weight:400;font-size:.8rem}
+  .room p{color:var(--muted);font-size:.9rem;font-weight:300}
+  .room ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .room li{font-size:.74rem;background:var(--soft);color:var(--sage-d);padding:5px 11px;border-radius:999px;font-weight:600}
+  @media(max-width:900px){.rooms{grid-template-columns:1fr}}
+
+  /* dining band */
+  .band{background:var(--sage-d);color:#fff}
+  .band .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .band img{border-radius:18px;height:430px;width:100%;object-fit:cover;box-shadow:0 24px 62px rgba(0,0,0,.26)}
+  .band h2{font-size:clamp(2.1rem,4.6vw,3.1rem);margin:10px 0 18px}
+  .band p{opacity:.94;margin-bottom:15px;font-weight:300}
+  .band .eyebrow{color:var(--gold)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .pill-row span{border:1px solid rgba(255,255,255,.38);padding:8px 15px;border-radius:999px;font-size:.82rem;font-weight:500}
+  @media(max-width:900px){.band .grid{grid-template-columns:1fr;gap:30px}.band img{height:310px}}
+
+  /* activities */
+  .acts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .act{border-radius:16px;overflow:hidden;position:relative;height:300px;color:#fff;display:flex;align-items:flex-end}
+  .act img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:0;transition:.55s}
+  .act:hover img{transform:scale(1.06)}
+  .act::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent,rgba(43,48,42,.84));z-index:1}
+  .act .t{position:relative;z-index:2;padding:24px}.act h3{font-size:1.7rem}.act p{font-size:.86rem;opacity:.92;font-weight:300}
+  @media(max-width:760px){.acts{grid-template-columns:1fr}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .gallery img{border-radius:12px;height:200px;width:100%;object-fit:cover;transition:.4s;cursor:pointer}
+  .gallery img:hover{transform:scale(1.03);box-shadow:0 16px 40px rgba(93,106,78,.22)}
+  .gallery img:nth-child(1){grid-row:span 2;height:auto}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(1){grid-row:auto}}
+
+  /* contact */
+  .contact{background:var(--soft)}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .contact h2{font-size:clamp(2.1rem,4.2vw,3.1rem);margin-bottom:16px}
+  .contact .row{display:flex;gap:13px;margin:13px 0;font-size:.95rem}
+  .contact .row i{color:var(--sage);font-style:normal;font-weight:700;min-width:22px}
+  .contact .map{border-radius:18px;height:340px;background:linear-gradient(135deg,#dde3cf,#c4cdb0);position:relative;overflow:hidden;box-shadow:0 18px 48px rgba(93,106,78,.16)}
+  .contact .map .pin{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);text-align:center}
+  .contact .map .pin .dot{width:18px;height:18px;background:var(--clay);border:4px solid #fff;border-radius:50%;margin:0 auto 8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .contact .map .pin span{background:#fff;padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;color:var(--sage-d);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+  .btn{display:inline-block;background:var(--sage);color:#fff;border:0;border-radius:10px;padding:13px 24px;font-weight:600;cursor:pointer;margin-top:20px;font-family:inherit}
+  @media(max-width:900px){.contact .grid{grid-template-columns:1fr;gap:30px}}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.78);text-align:center;padding:44px 24px;font-size:.86rem}
+  footer .brand{color:#fff;display:inline-block;margin-bottom:10px}
+
+  /* assistant */
+  .assist-btn{position:fixed;bottom:24px;right:24px;z-index:80;background:var(--sage);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 18px;display:flex;align-items:center;gap:10px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 14px 40px rgba(93,106,78,.42);transition:.3s}
+  .assist-btn:hover{transform:translateY(-3px)}
+  .assist-btn .dot{width:9px;height:9px;background:#a8d8a0;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,216,160,.6)}70%{box-shadow:0 0 0 10px rgba(168,216,160,0)}100%{box-shadow:0 0 0 0 rgba(168,216,160,0)}}
+  .assist{position:fixed;bottom:90px;right:24px;width:374px;max-width:calc(100vw - 32px);height:528px;max-height:calc(100vh - 130px);background:var(--paper);border-radius:18px;box-shadow:0 30px 82px rgba(93,106,78,.4);z-index:81;display:none;flex-direction:column;overflow:hidden}
+  .assist.open{display:flex;animation:fade .35s}
+  .assist .top{background:var(--sage-d);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .assist .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--eucalyptus),#bcd0b2);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--sage-d)}
+  .assist .top .nm{font-weight:700;font-size:.94rem}.assist .top .st{font-size:.72rem;opacity:.85;display:flex;align-items:center;gap:6px}
+  .assist .top .st .d{width:7px;height:7px;background:#a8d8a0;border-radius:50%}
+  .assist .top .x{margin-left:auto;background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer;opacity:.85}
+  .msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--cream)}
+  .msg{max-width:84%;padding:11px 14px;border-radius:14px;font-size:.9rem;line-height:1.5;animation:fade .3s}
+  .msg.bot{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+  .msg.me{background:var(--sage);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:var(--cream)}
+  .chips button{border:1px solid var(--sage);color:var(--sage);background:var(--paper);border-radius:999px;padding:7px 12px;font:inherit;font-size:.78rem;font-weight:500;cursor:pointer;transition:.2s}
+  .chips button:hover{background:var(--sage);color:#fff}
+  .compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--paper)}
+  .compose input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:.9rem;outline:none;background:var(--cream)}
+  .compose input:focus{border-color:var(--sage)}
+  .compose button{background:var(--sage);color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:1.05rem}
+  .typing{display:flex;gap:4px;padding:11px 14px}.typing span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:bob 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+  @keyframes bob{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+  .ribbon{position:fixed;top:0;left:0;z-index:90;background:var(--gold);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:5px 12px;border-bottom-right-radius:8px}
+</style>
+</head>
+<body>
+<div class="ribbon" data-k="ribbon">Aperçu · Domani AI</div>
+
+<nav id="nav">
+  <div class="brand">Mas les Fleurs d'Hilaire<small>Monteux · Vaucluse · Provence</small></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#mas" data-k="nav_mas">Le Mas</a>
+      <a href="#chambres" data-k="nav_rooms">Chambres</a>
+      <a href="#table" data-k="nav_table">Table d'hôtes</a>
+      <a href="#decouvrir" data-k="nav_acts">Découvrir</a>
+      <a href="#contact" data-k="nav_contact">Contact</a>
+    </div>
+    <div class="lang">
+      <button data-lang="fr" class="on">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow" data-k="hero_eyebrow">Mas provençal du XVIIIᵉ · au pied du Ventoux</div>
+      <h1 data-k="hero_h1">Une parenthèse <em>au jardin.</em></h1>
+      <p class="lead" data-k="hero_lead">Cinq chambres au calme, une piscine bordée de verdure et un grand jardin arboré, à vingt minutes d'Avignon. Le temps ralentit dès qu'on passe le portail.</p>
+      <div class="meta">
+        <span data-k="hero_m1">🌿 Grand jardin arboré</span>
+        <span data-k="hero_m2">🏊 Piscine 14 × 7 m</span>
+        <span data-k="hero_m3">🅿️ Parking privé clos</span>
+      </div>
+      <div class="booking">
+        <div class="f"><label data-k="b_in">Arrivée</label><input type="date" id="ci"></div>
+        <div class="f"><label data-k="b_out">Départ</label><input type="date" id="co"></div>
+        <div class="f"><label data-k="b_guests">Personnes</label>
+          <select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+        <div class="f"><label data-k="b_room">Hébergement</label>
+          <select id="rt"><option data-k="b_any">Tous</option><option data-k="b_opt_ch">Chambre</option><option data-k="b_opt_gi">Gîte studio</option></select></div>
+        <button id="checkBtn" data-k="b_btn">Voir les disponibilités</button>
+        <div class="avail" id="availBox"></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="photos/domaine01.jpg" alt="Jardin du mas">
+      <div class="tag" data-k="hero_tag">🌸 5 chambres + 1 gîte · table d'hôtes</div>
+    </div>
+  </div>
+</header>
+
+<!-- STORY -->
+<section class="pad" id="mas">
+  <div class="wrap story">
+    <div class="imgs">
+      <img src="photos/domaine04.jpg" alt="">
+      <img src="photos/domaine02.jpg" alt="">
+      <img src="photos/domaine03.jpg" alt="">
+      <img src="photos/domaine08.jpg" alt="">
+    </div>
+    <div>
+      <div class="eyebrow" data-k="ab_eyebrow">Notre maison</div>
+      <h2 data-k="ab_h2">Un vieux mas, des murs en pierre, beaucoup de vert.</h2>
+      <p data-k="ab_p1">Le Mas les Fleurs d'Hilaire est une demeure provençale du XVIIIᵉ siècle, posée au milieu d'un grand jardin arboré, à Monteux. Murs en pierre, volets clairs, et l'ombre fraîche des platanes quand l'été s'installe.</p>
+      <p data-k="ab_p2">On vous reçoit comme on aime recevoir : sans façon, avec une vraie attention. Cinq chambres, un gîte studio, une piscine pour respirer — et le Ventoux qui veille au loin. Vous repartez reposés, c'est notre seule promesse.</p>
+      <div class="sign" data-k="ab_sign">— Vos hôtes, au Mas les Fleurs d'Hilaire</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="pad" id="chambres" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-k="rooms_eyebrow">Chambres & gîte</div>
+      <h2 data-k="rooms_h2">Cinq chambres, un gîte, le même calme.</h2>
+      <p data-k="rooms_p">Toutes climatisées, WiFi gratuit, et la lumière douce de la Provence au réveil.</p>
+    </div>
+    <div class="rooms">
+      <div class="room"><img src="photos/chambrelesbaux02.jpg" alt="">
+        <div class="body"><h3 data-k="r1_t">Les Baux</h3><div class="price" data-k="r1_p">dès 95 € <span>/ nuit</span></div>
+        <p data-k="r1_d">Chambre lumineuse côté jardin, parfaite pour une escapade à deux.</p>
+        <ul><li data-k="am_clim">Climatisation</li><li>WiFi</li><li data-k="am_jard">Vue jardin</li></ul></div></div>
+      <div class="room"><img src="photos/chambrelacoste01.jpg" alt="">
+        <div class="body"><h3 data-k="r2_t">Lacoste</h3><div class="price" data-k="r2_p">dès 98 € <span>/ nuit</span></div>
+        <p data-k="r2_d">Pierre apparente et tons sable, une chambre douce et reposante.</p>
+        <ul><li data-k="am_clim">Climatisation</li><li>WiFi</li><li data-k="am_pierre">Pierre apparente</li></ul></div></div>
+      <div class="room"><img src="photos/chambreseguret01.jpg" alt="">
+        <div class="body"><h3 data-k="r3_t">Séguret</h3><div class="price" data-k="r3_p">dès 105 € <span>/ nuit</span></div>
+        <p data-k="r3_d">Spacieuse et fraîche, elle ouvre sur les arbres du parc.</p>
+        <ul><li data-k="am_clim">Climatisation</li><li>WiFi</li><li data-k="am_pisc">Accès piscine</li></ul></div></div>
+      <div class="room"><img src="photos/chambremontmirail01.jpg" alt="">
+        <div class="body"><h3 data-k="r4_t">Montmirail</h3><div class="price" data-k="r4_p">dès 110 € <span>/ nuit</span></div>
+        <p data-k="r4_d">La plus grande, idéale pour prendre vraiment ses aises.</p>
+        <ul><li data-k="am_clim">Climatisation</li><li>WiFi</li><li data-k="am_jard">Vue jardin</li></ul></div></div>
+      <div class="room"><img src="photos/chambresault02.jpg" alt="">
+        <div class="body"><h3 data-k="r5_t">Sault</h3><div class="price" data-k="r5_p">dès 100 € <span>/ nuit</span></div>
+        <p data-k="r5_d">Aux couleurs des lavandes du plateau, calme et lumineuse.</p>
+        <ul><li data-k="am_clim">Climatisation</li><li>WiFi</li><li data-k="am_pierre">Pierre apparente</li></ul></div></div>
+      <div class="room"><img src="photos/chambrecrillon01.jpg" alt="">
+        <div class="body"><h3 data-k="r6_t">Gîte Crillon</h3><div class="price" data-k="r6_p">dès 120 € <span>/ nuit</span></div>
+        <p data-k="r6_d">Studio indépendant pour deux, avec coin cuisine et son intimité.</p>
+        <ul><li data-k="am_2">Pour 2 personnes</li><li data-k="am_cuis">Coin cuisine</li><li data-k="am_indep">Indépendant</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE D'HÔTES -->
+<section class="pad band" id="table">
+  <div class="wrap grid">
+    <img src="photos/tabledhotes-accueil.jpg" alt="">
+    <div>
+      <div class="eyebrow" data-k="food_eyebrow">À table, au jardin</div>
+      <h2 data-k="food_h2">La table d'hôtes, le vendredi soir.</h2>
+      <p data-k="food_p">Un dîner de saison, autour de produits locaux et de spécialités provençales — préparé maison et servi sous les arbres dès que le temps le permet. Le mardi soir, on partage des planches apéritives à la fraîche.</p>
+      <div class="pill-row">
+        <span data-k="food_1">🍷 Vendredi soir</span><span data-k="food_2">🧀 Planches le mardi</span>
+        <span data-k="food_3">🌻 Produits locaux</span><span data-k="food_4">🌿 Cuisine provençale</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="pad" id="decouvrir">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow" data-k="acts_eyebrow">Aux alentours</div>
+      <h2 data-k="acts_h2">La Provence, à portée de portail.</h2>
+      <p data-k="acts_p">Avignon, Carpentras, le Ventoux et les vignobles, tout est à quelques minutes.</p></div>
+    <div class="acts">
+      <div class="act"><img src="photos/provence101.jpg" alt="">
+        <div class="t"><h3 data-k="a1_t">Le Mont Ventoux</h3><p data-k="a1_d">Le géant de Provence, ses cols mythiques et ses sentiers, juste au-dessus de nous.</p></div></div>
+      <div class="act"><img src="photos/provence102.jpg" alt="">
+        <div class="t"><h3 data-k="a2_t">Avignon</h3><p data-k="a2_d">Le Palais des Papes et le pont, à 20 minutes du mas.</p></div></div>
+      <div class="act"><img src="photos/provence103.jpg" alt="">
+        <div class="t"><h3 data-k="a3_t">Marché de Carpentras</h3><p data-k="a3_d">Le grand marché du vendredi, à 5 minutes : olives, fromages et soleil.</p></div></div>
+      <div class="act"><img src="photos/domaine08.jpg" alt="">
+        <div class="t"><h3 data-k="a4_t">Vignobles Côtes du Rhône</h3><p data-k="a4_d">Gigondas, Vacqueyras, Châteauneuf : les caves se visitent tout autour.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="galerie" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow" data-k="gal_eyebrow">En images</div>
+      <h2 data-k="gal_h2">Quelques instants du mas.</h2></div>
+    <div class="gallery">
+      <img src="photos/domaine05.jpg" alt="">
+      <img src="photos/domaine07.jpg" alt="">
+      <img src="photos/domaine09.jpg" alt="">
+      <img src="photos/domaine06.jpg" alt="">
+      <img src="photos/domaine10.jpg" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow" data-k="ct_eyebrow">Contact & accès</div>
+      <h2 data-k="ct_h2">On vous attend en Provence.</h2>
+      <div class="row"><i>◆</i><span>709 chemin de la Firmine, 84170 Monteux (Vaucluse)</span></div>
+      <div class="row"><i>☎</i><span>+33 7 81 27 42 85</span></div>
+      <div class="row"><i>✉</i><span>contact@les-fleurs-d-hilaire.com</span></div>
+      <div class="row"><i>◷</i><span data-k="ct_hours">Arrivée 16h–19h · départ 10h30</span></div>
+      <div class="row"><i>🐾</i><span data-k="ct_pets">Animaux bienvenus (10 €/jour) · enfants bienvenus</span></div>
+      <button class="btn" onclick="openAssist()" data-k="ct_btn">Poser une question →</button>
+    </div>
+    <div class="map"><div class="pin"><div class="dot"></div><span>Mas les Fleurs d'Hilaire</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">Mas les Fleurs d'Hilaire</div>
+  <div data-k="ft_1">709 chemin de la Firmine · 84170 Monteux · +33 7 81 27 42 85 · contact@les-fleurs-d-hilaire.com</div>
+  <div style="margin-top:12px;opacity:.6;font-size:.78rem" data-k="ft_2">Aperçu de design réalisé par Domani AI — la carrosserie, pas encore le moteur. Entièrement personnalisable avec vos textes et vos photos.</div>
+</footer>
+
+<button class="assist-btn" onclick="toggleAssist()"><span class="dot"></span> <span data-k="asb">Conciergerie du jardin</span></button>
+<div class="assist" id="assist">
+  <div class="top"><div class="av">F</div>
+    <div><div class="nm" data-k="as_nm">Conciergerie du jardin</div><div class="st"><span class="d"></span> <span data-k="as_on">En ligne · répond tout de suite</span></div></div>
+    <button class="x" onclick="toggleAssist()">×</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="compose"><input id="cin" data-k-ph="ph" placeholder="Écrivez un message…" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">➤</button></div>
+</div>
+
+<script>
+const T={
+ fr:{ribbon:"Aperçu · Domani AI",nav_mas:"Le Mas",nav_rooms:"Chambres",nav_table:"Table d'hôtes",nav_acts:"Découvrir",nav_contact:"Contact",
+  hero_eyebrow:"Mas provençal du XVIIIᵉ · au pied du Ventoux",hero_h1:"Une parenthèse <em>au jardin.</em>",
+  hero_lead:"Cinq chambres au calme, une piscine bordée de verdure et un grand jardin arboré, à vingt minutes d'Avignon. Le temps ralentit dès qu'on passe le portail.",
+  hero_m1:"🌿 Grand jardin arboré",hero_m2:"🏊 Piscine 14 × 7 m",hero_m3:"🅿️ Parking privé clos",hero_tag:"🌸 5 chambres + 1 gîte · table d'hôtes",
+  b_in:"Arrivée",b_out:"Départ",b_guests:"Personnes",b_room:"Hébergement",b_any:"Tous",b_opt_ch:"Chambre",b_opt_gi:"Gîte studio",b_btn:"Voir les disponibilités",
+  ab_eyebrow:"Notre maison",ab_h2:"Un vieux mas, des murs en pierre, beaucoup de vert.",
+  ab_p1:"Le Mas les Fleurs d'Hilaire est une demeure provençale du XVIIIᵉ siècle, posée au milieu d'un grand jardin arboré, à Monteux. Murs en pierre, volets clairs, et l'ombre fraîche des platanes quand l'été s'installe.",
+  ab_p2:"On vous reçoit comme on aime recevoir : sans façon, avec une vraie attention. Cinq chambres, un gîte studio, une piscine pour respirer — et le Ventoux qui veille au loin. Vous repartez reposés, c'est notre seule promesse.",
+  ab_sign:"— Vos hôtes, au Mas les Fleurs d'Hilaire",
+  rooms_eyebrow:"Chambres & gîte",rooms_h2:"Cinq chambres, un gîte, le même calme.",rooms_p:"Toutes climatisées, WiFi gratuit, et la lumière douce de la Provence au réveil.",
+  r1_t:"Les Baux",r1_p:"dès 95 € / nuit",r1_d:"Chambre lumineuse côté jardin, parfaite pour une escapade à deux.",
+  r2_t:"Lacoste",r2_p:"dès 98 € / nuit",r2_d:"Pierre apparente et tons sable, une chambre douce et reposante.",
+  r3_t:"Séguret",r3_p:"dès 105 € / nuit",r3_d:"Spacieuse et fraîche, elle ouvre sur les arbres du parc.",
+  r4_t:"Montmirail",r4_p:"dès 110 € / nuit",r4_d:"La plus grande, idéale pour prendre vraiment ses aises.",
+  r5_t:"Sault",r5_p:"dès 100 € / nuit",r5_d:"Aux couleurs des lavandes du plateau, calme et lumineuse.",
+  r6_t:"Gîte Crillon",r6_p:"dès 120 € / nuit",r6_d:"Studio indépendant pour deux, avec coin cuisine et son intimité.",
+  am_clim:"Climatisation",am_jard:"Vue jardin",am_pierre:"Pierre apparente",am_pisc:"Accès piscine",am_2:"Pour 2 personnes",am_cuis:"Coin cuisine",am_indep:"Indépendant",
+  food_eyebrow:"À table, au jardin",food_h2:"La table d'hôtes, le vendredi soir.",
+  food_p:"Un dîner de saison, autour de produits locaux et de spécialités provençales — préparé maison et servi sous les arbres dès que le temps le permet. Le mardi soir, on partage des planches apéritives à la fraîche.",
+  food_1:"🍷 Vendredi soir",food_2:"🧀 Planches le mardi",food_3:"🌻 Produits locaux",food_4:"🌿 Cuisine provençale",
+  acts_eyebrow:"Aux alentours",acts_h2:"La Provence, à portée de portail.",acts_p:"Avignon, Carpentras, le Ventoux et les vignobles, tout est à quelques minutes.",
+  a1_t:"Le Mont Ventoux",a1_d:"Le géant de Provence, ses cols mythiques et ses sentiers, juste au-dessus de nous.",
+  a2_t:"Avignon",a2_d:"Le Palais des Papes et le pont, à 20 minutes du mas.",
+  a3_t:"Marché de Carpentras",a3_d:"Le grand marché du vendredi, à 5 minutes : olives, fromages et soleil.",
+  a4_t:"Vignobles Côtes du Rhône",a4_d:"Gigondas, Vacqueyras, Châteauneuf : les caves se visitent tout autour.",
+  gal_eyebrow:"En images",gal_h2:"Quelques instants du mas.",
+  ct_eyebrow:"Contact & accès",ct_h2:"On vous attend en Provence.",ct_hours:"Arrivée 16h–19h · départ 10h30",ct_pets:"Animaux bienvenus (10 €/jour) · enfants bienvenus",ct_btn:"Poser une question →",
+  ft_1:"709 chemin de la Firmine · 84170 Monteux · +33 7 81 27 42 85 · contact@les-fleurs-d-hilaire.com",
+  ft_2:"Aperçu de design réalisé par Domani AI — la carrosserie, pas encore le moteur. Entièrement personnalisable avec vos textes et vos photos.",
+  asb:"Conciergerie du jardin",as_nm:"Conciergerie du jardin",as_on:"En ligne · répond tout de suite",ph:"Écrivez un message…",
+  greet:"Bonjour et bienvenue au Mas les Fleurs d'Hilaire ! 🌿 Je peux vous renseigner sur la table d'hôtes, la piscine et le jardin, ou comment venir jusqu'à nous. Que puis-je faire pour vous ?",
+  chips:["La table d'hôtes ?","La piscine & le jardin ?","Comment venir ?","Avez-vous de la place ?"]},
+ en:{ribbon:"Preview · Domani AI",nav_mas:"The Mas",nav_rooms:"Rooms",nav_table:"Dining",nav_acts:"Discover",nav_contact:"Contact",
+  hero_eyebrow:"18th-century Provençal mas · at the foot of Mont Ventoux",hero_h1:"A quiet pause <em>in the garden.</em>",
+  hero_lead:"Five peaceful rooms, a pool framed by greenery and a large wooded garden, twenty minutes from Avignon. Time slows down the moment you pass the gate.",
+  hero_m1:"🌿 Large wooded garden",hero_m2:"🏊 Pool 14 × 7 m",hero_m3:"🅿️ Private enclosed parking",hero_tag:"🌸 5 rooms + 1 gîte · table d'hôtes",
+  b_in:"Arrival",b_out:"Departure",b_guests:"Guests",b_room:"Stay",b_any:"All",b_opt_ch:"Room",b_opt_gi:"Studio gîte",b_btn:"See availability",
+  ab_eyebrow:"Our home",ab_h2:"An old mas, stone walls, plenty of green.",
+  ab_p1:"Mas les Fleurs d'Hilaire is an 18th-century Provençal house set in the middle of a large wooded garden in Monteux. Stone walls, pale shutters, and the cool shade of plane trees once summer settles in.",
+  ab_p2:"We welcome you the way we like to be welcomed — simply, with genuine care. Five rooms, a studio gîte, a pool to breathe — and Mont Ventoux watching over in the distance. You leave rested; that's our only promise.",
+  ab_sign:"— Your hosts, at Mas les Fleurs d'Hilaire",
+  rooms_eyebrow:"Rooms & gîte",rooms_h2:"Five rooms, one gîte, the same calm.",rooms_p:"All air-conditioned, free WiFi, and the soft Provençal light at dawn.",
+  r1_t:"Les Baux",r1_p:"from €95 / night",r1_d:"A bright room facing the garden, perfect for a getaway for two.",
+  r2_t:"Lacoste",r2_p:"from €98 / night",r2_d:"Exposed stone and sandy tones — a soft, restful room.",
+  r3_t:"Séguret",r3_p:"from €105 / night",r3_d:"Spacious and cool, opening onto the trees of the grounds.",
+  r4_t:"Montmirail",r4_p:"from €110 / night",r4_d:"The largest one — ideal for truly spreading out.",
+  r5_t:"Sault",r5_p:"from €100 / night",r5_d:"In the colours of the plateau's lavender — calm and bright.",
+  r6_t:"Gîte Crillon",r6_p:"from €120 / night",r6_d:"A self-contained studio for two, with kitchenette and privacy.",
+  am_clim:"Air conditioning",am_jard:"Garden view",am_pierre:"Exposed stone",am_pisc:"Pool access",am_2:"For 2 guests",am_cuis:"Kitchenette",am_indep:"Self-contained",
+  food_eyebrow:"At the table, in the garden",food_h2:"Table d'hôtes, on Friday evenings.",
+  food_p:"A seasonal dinner built around local produce and Provençal specialities — homemade and served under the trees whenever the weather allows. On Tuesday evenings we share apéritif platters in the cool of the day.",
+  food_1:"🍷 Friday evening",food_2:"🧀 Platters on Tuesday",food_3:"🌻 Local produce",food_4:"🌿 Provençal cooking",
+  acts_eyebrow:"Around us",acts_h2:"Provence, just past the gate.",acts_p:"Avignon, Carpentras, Mont Ventoux and the vineyards — all a few minutes away.",
+  a1_t:"Mont Ventoux",a1_d:"The giant of Provence, its legendary passes and trails, right above us.",
+  a2_t:"Avignon",a2_d:"The Palais des Papes and the bridge, 20 minutes from the mas.",
+  a3_t:"Carpentras market",a3_d:"The great Friday market, 5 minutes away: olives, cheeses and sunshine.",
+  a4_t:"Côtes du Rhône vineyards",a4_d:"Gigondas, Vacqueyras, Châteauneuf: the estates open their cellars all around.",
+  gal_eyebrow:"In pictures",gal_h2:"A few moments at the mas.",
+  ct_eyebrow:"Contact & access",ct_h2:"We'll be waiting for you in Provence.",ct_hours:"Check-in 4–7 pm · check-out 10:30 am",ct_pets:"Pets welcome (€10/day) · children welcome",ct_btn:"Ask a question →",
+  ft_1:"709 chemin de la Firmine · 84170 Monteux · +33 7 81 27 42 85 · contact@les-fleurs-d-hilaire.com",
+  ft_2:"Design preview created by Domani AI — the bodywork, not yet the engine. Fully customisable with your own text and photos.",
+  asb:"Garden concierge",as_nm:"Garden concierge",as_on:"Online · replies right away",ph:"Type a message…",
+  greet:"Hello and welcome to Mas les Fleurs d'Hilaire! 🌿 I can tell you about the table d'hôtes, the pool and garden, or how to reach us. How can I help?",
+  chips:["The table d'hôtes?","The pool & garden?","How to get here?","Any rooms free?"]}
+};
+const KB={
+ fr:[{k:["table","dîner","diner","manger","repas","cuisine","apéro","apero","planche","mardi","vendredi"],a:"Avec plaisir ! 🍷 La <b>table d'hôtes a lieu le vendredi soir</b> — un dîner de saison, produits locaux et spécialités provençales, servi au jardin si le temps le permet. Le <b>mardi soir</b>, on partage des planches apéritives. Souhaitez-vous réserver une place ?"},
+  {k:["piscine","jardin","nager","baignade","parc","verdure"],a:"Notre <b>piscine fait 14 × 7 m</b> 🏊, en extérieur, ouverte du 1er mai au 15 octobre (non chauffée). Elle est bordée par le grand <b>jardin arboré</b> où l'on peut s'installer à l'ombre toute la journée."},
+  {k:["venir","arriv","accès","acces","route","gare","aéroport","aeroport","avignon","comment"],a:"On est à <b>Monteux</b>, 709 chemin de la Firmine 📍 — à 20 min d'Avignon, 5 min de Carpentras, au pied du Ventoux. <b>Parking privé clos</b> sur place. Avignon TGV est le plus pratique en train, puis une vingtaine de minutes en voiture."},
+  {k:["dispo","libre","chambre","réserv","reserv","place","gîte","gite","nuit"],a:"Volontiers ! 🗓️ Pour ces dates, il nous reste des chambres ainsi que le <b>gîte studio Crillon</b>. Voulez-vous que je vous mette une chambre de côté, sans engagement ?"},
+  {k:["prix","tarif","coûte","coute","combien"],a:"Les chambres sont <b>dès 95 €/nuit</b> (Les Baux), jusqu'à 110 € (Montmirail), et le gîte Crillon dès 120 €. Petit-déjeuner et table d'hôtes en option. Je peux vous préparer un devis précis."},
+  {k:["animal","chien","chat"],a:"Les compagnons à quatre pattes 🐾 sont les bienvenus, <b>10 €/jour</b>. Dites-moi la taille et les dates et je vérifie."},
+  {k:["enfant","bébé","bebe","famille"],a:"Les enfants sont les bienvenus 👶 — n'hésitez pas à me dire leur âge, je vous orienterai vers la chambre la plus adaptée."},
+  {k:["wifi","internet","clim"],a:"WiFi gratuit 📶 et <b>climatisation réversible</b> dans toutes les chambres et le gîte."}],
+ en:[{k:["table","dinner","dine","eat","meal","food","platter","tuesday","friday","apéritif","aperitif"],a:"With pleasure! 🍷 The <b>table d'hôtes is on Friday evenings</b> — a seasonal dinner of local produce and Provençal specialities, served in the garden when the weather allows. On <b>Tuesday evenings</b> we share apéritif platters. Would you like to book a place?"},
+  {k:["pool","garden","swim","grounds","green"],a:"Our <b>pool is 14 × 7 m</b> 🏊, outdoors, open from 1 May to 15 October (unheated). It sits within the large <b>wooded garden</b>, where you can settle in the shade all day long."},
+  {k:["come","arrive","access","road","station","airport","avignon","how","get"],a:"We're in <b>Monteux</b>, 709 chemin de la Firmine 📍 — 20 min from Avignon, 5 min from Carpentras, at the foot of Mont Ventoux. <b>Private enclosed parking</b> on site. Avignon TGV is the easiest by train, then about twenty minutes by car."},
+  {k:["availab","free","room","book","stay","gîte","gite","night","vacan"],a:"Gladly! 🗓️ For those dates we still have rooms and the <b>Crillon studio gîte</b>. Shall I hold a room for you, no obligation?"},
+  {k:["price","cost","rate","how much"],a:"Rooms are <b>from €95/night</b> (Les Baux) up to €110 (Montmirail), and the Crillon gîte from €120. Breakfast and table d'hôtes optional. Happy to send an exact quote."},
+  {k:["pet","dog","cat","animal"],a:"Four-legged companions 🐾 are welcome, <b>€10/day</b>. Tell me the size and dates and I'll check."},
+  {k:["child","kid","baby","family"],a:"Children are welcome 👶 — let me know their ages and I'll point you to the most suitable room."},
+  {k:["wifi","internet","air condition","aircon"],a:"Free WiFi 📶 and <b>reversible air conditioning</b> in every room and in the gîte."}]
+};
+const FALLBACK={fr:"Bonne question ! Je la transmets tout de suite à vos hôtes. En attendant, je peux vous renseigner sur la table d'hôtes, la piscine, l'accès ou les disponibilités. 😊",
+ en:"Great question! I'll pass it straight to your hosts. Meanwhile I can help with the table d'hôtes, the pool, access or availability. 😊"};
+
+let lang='fr';
+function applyLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=T[l][el.dataset.k];if(v!==undefined)el.innerHTML=v;});
+  document.querySelectorAll('[data-k-ph]').forEach(el=>{const v=T[l][el.dataset.kPh];if(v!==undefined)el.placeholder=v;});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));renderChips();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
+document.getElementById('checkBtn').onclick=()=>{const box=document.getElementById('availBox');
+  box.innerHTML={fr:"✅ <b>Disponible !</b> 3 hébergements libres — chambres dès 95 €/nuit + le gîte Crillon. Voulez-vous en réserver un ? La conciergerie s'en occupe tout de suite, sans écrire le moindre mail.",
+   en:"✅ <b>Available!</b> 3 stays free — rooms from €95/night + the Crillon gîte. Want to book one? The concierge handles it instantly, no email needed."}[lang];
+  box.classList.add('show');};
+const msgs=document.getElementById('msgs');
+function toggleAssist(){document.getElementById('assist').classList.toggle('open');if(msgs.children.length===0)greet();}
+function openAssist(){const a=document.getElementById('assist');if(!a.classList.contains('open')){a.classList.add('open');greet();}}
+function greet(){addBot(T[lang].greet);}
+function addBot(h){const d=document.createElement('div');d.className='msg bot';d.innerHTML=h;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function addMe(t){const d=document.createElement('div');d.className='msg me';d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function renderChips(){const c=document.getElementById('chips');c.innerHTML='';(T[lang].chips||[]).forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q);c.appendChild(b);});}
+function answer(q){const t=q.toLowerCase();for(const r of KB[lang]){if(r.k.some(k=>t.includes(k)))return r.a;}return FALLBACK[lang];}
+function ask(q){addMe(q);const d=document.createElement('div');d.className='msg bot';d.id='typing';d.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{const t=document.getElementById('typing');if(t)t.remove();addBot(answer(q));},850);}
+function sendMsg(){const i=document.getElementById('cin');if(!i.value.trim())return;ask(i.value.trim());i.value='';}
+applyLang('fr');
+</script>
+</body>
+</html>
